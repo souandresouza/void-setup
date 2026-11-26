@@ -1,0 +1,281 @@
+# Conversão Arch/Artix -> Void Linux (x86_64 / glibc)
+# Gerado em 2026-11-26 a partir de ~/lista_aur.txt e ~/lista_pacman.txt
+# Fontes: xq-api.voidlinux.org (repodata oficial), void-packages (templates), Flathub
+# 244 pacotes analisados. Use glibc: Wine, drivers e apps fechados quebram em musl.
+#
+# LEIA ANTES: 32-bit exige habilitar o repo multilib.
+#   mkdir -p /etc/xbps.d && cp /usr/share/xbps.d/*-multilib.conf /etc/xbps.d/
+
+========================================================================
+# 1) XPBS - mesmo nome (168 pacotes)
+========================================================================
+xbps-install -S \
+  7zip \
+  accountsservice \
+  acpi \
+  alsa-firmware \
+  alsa-plugins \
+  alsa-utils \
+  awww \
+  base-devel \
+  bash-completion \
+  bc \
+  bind \
+  blueman \
+  bluetui \
+  bluez \
+  bluez-hid2hci \
+  bluez-obex \
+  brightnessctl \
+  btop \
+  btrfs-progs \
+  cabextract \
+  cantarell-fonts \
+  cava \
+  chafa \
+  cliphist \
+  cmake \
+  cmatrix \
+  cpupower \
+  cronie \
+  ddcutil \
+  dmidecode \
+  dnsmasq \
+  duf \
+  efibootmgr \
+  efitools \
+  ethtool \
+  evtest \
+  exfatprogs \
+  f2fs-tools \
+  fastfetch \
+  ffmpegthumbnailer \
+  file-roller \
+  firefox \
+  firefox-i18n-ach \
+  flatpak \
+  fsarchiver \
+  fuzzel \
+  fzf \
+  galculator \
+  gammastep \
+  gimp \
+  git \
+  github-cli \
+  glances \
+  gpart \
+  gparted \
+  gpu-screen-recorder \
+  grim \
+  gst-libav \
+  gvfs \
+  gvfs-afc \
+  gvfs-gphoto2 \
+  gvfs-mtp \
+  gvfs-smb \
+  htop \
+  hunspell-de \
+  hwinfo \
+  imv \
+  intel-media-driver \
+  iw \
+  iwd \
+  jfsutils \
+  jq \
+  just \
+  kitty \
+  libdvdcss \
+  libgepub \
+  libopenraw \
+  libva-intel-driver \
+  linux \
+  linux-firmware \
+  lsscsi \
+  meson \
+  mkinitcpio \
+  mtools \
+  nano \
+  network-manager-applet \
+  noto-fonts-cjk \
+  noto-fonts-emoji \
+  nss-mdns \
+  ntfs-3g \
+  nwg-look \
+  pamixer \
+  papirus-icon-theme \
+  pavucontrol \
+  pigz \
+  pipewire \
+  playerctl \
+  plocate \
+  polkit-kde-agent \
+  power-profiles-daemon \
+  pv \
+  qbittorrent \
+  qt5ct \
+  qt6-multimedia \
+  qt6ct \
+  rclone \
+  rsync \
+  rust \
+  satty \
+  scrcpy \
+  sddm \
+  sg3_utils \
+  shellcheck \
+  shfmt \
+  slurp \
+  smartmontools \
+  snapper \
+  sof-firmware \
+  speech-dispatcher \
+  stb \
+  strace \
+  sudo \
+  swaybg \
+  swayidle \
+  telegram-desktop \
+  tesseract \
+  tlp \
+  tree \
+  ttf-bitstream-vera \
+  ttf-opensans \
+  ttf-ubuntu-font-family \
+  tty-clock \
+  tumbler \
+  udftools \
+  udiskie \
+  ufw \
+  ufw-extras \
+  unrar \
+  unzip \
+  vte3 \
+  wayland-utils \
+  wev \
+  wget \
+  wine \
+  wine-gecko \
+  wine-mono \
+  winetricks \
+  wireplumber \
+  wl-clip-persist \
+  wlr-randr \
+  wlsunset \
+  wpa_supplicant \
+  wtype \
+  xdg-desktop-portal-gtk \
+  xdg-desktop-portal-wlr \
+  xdg-user-dirs \
+  xf86-video-amdgpu \
+  xf86-video-ati \
+  xf86-video-nouveau \
+  xfsprogs \
+  xl2tpd \
+  xsettingsd \
+  yazi \
+  yt-dlp \
+  zathura-pdf-mupdf \
+  zbar \
+  zenity \
+  zoxide
+
+========================================================================
+# 2) XPBS - nome diferente / equivalente (52 pacotes)
+========================================================================
+modemmanager                   -> ModemManager  # só diferença de caixa
+networkmanager                 -> NetworkManager  # só diferença de caixa
+networkmanager-openvpn         -> NetworkManager-openvpn  # só diferença de caixa
+usb_modeswitch                 -> usb-modeswitch
+base                           -> base-system
+android-udev                   -> android-udev-rules
+bluez-utils                    -> bluez
+geoclue                        -> geoclue2
+font-manager                   -> fontmanager
+libreoffice-fresh              -> libreoffice
+mesa-utils                     -> mesa-demos
+noto-fonts                     -> noto-fonts-ttf
+libpulse                       -> libpulseaudio
+pipewire-alsa                  -> alsa-pipewire
+pipewire-jack                  -> libjack-pipewire
+pipewire-pulse                 -> libpulseaudio  # integrado; sem pacote separado
+gst-plugin-pipewire            -> gstreamer1-pipewire
+gst-plugins-base               -> gst-plugins-base1
+gst-plugins-bad                -> gst-plugins-bad1
+gst-plugins-good               -> gst-plugins-good1
+gst-plugins-ugly               -> gst-plugins-ugly1
+python-pipx                    -> python3-pipx
+python-requests                -> python3-requests
+tesseract-data-eng             -> tesseract-ocr-eng
+tesseract-data-por             -> tesseract-ocr-por
+v4l2loopback-dkms              -> v4l2loopback
+vlc-plugins-all                -> vlc
+xorg-xhost                     -> xhost
+vulkan-intel                   -> mesa-vulkan-intel
+vulkan-nouveau                 -> mesa-vulkan-nouveau
+vulkan-radeon                  -> mesa-vulkan-radeon
+lib32-vulkan-radeon            -> mesa-vulkan-radeon-32bit  # repo multilib
+opencl-mesa                    -> mesa-opencl
+otf-font-awesome               -> font-awesome6
+ttf-fantasque-sans-mono        -> font-fantasque-sans-ttf
+ttf-dejavu                     -> dejavu-fonts-ttf
+ttf-liberation                 -> liberation-fonts-ttf
+ttf-nerd-fonts-symbols         -> nerd-fonts-symbols-ttf
+ttf-jetbrains-mono-nerd        -> nerd-fonts-ttf
+ttf-meslo-nerd                 -> nerd-fonts-ttf
+zram-generator                 -> zramen
+gvfs-nfs                       -> gvfs  # sem subpacote nfs específico
+mpv-full                       -> mpv  # + scripts avulsos
+swaylock-effects               -> swaylock
+python-pywal                   -> pywal
+waybar-git                     -> Waybar  # nome com maiúscula no Void
+mangowm-git                    -> mangowc  # sucessor do mangowm
+lavat-git                      -> glava  # ou xava / cava
+swaync                         -> mako  # ou dunst
+adw-gtk-theme                  -> plata-theme  # ou arc-theme / adwaita-plus
+materia-gtk-theme              -> plata-theme  # ou arc-theme
+awesome-terminal-fonts         -> nerd-fonts-ttf
+
+========================================================================
+# 3) FLATPAK (Flatpak ja esta na sua lista de xbps)
+========================================================================
+# brave-bin
+flatpak install -y flathub com.brave.Browser
+# localsend
+flatpak install -y flathub org.localsend.localsend_app
+# zed
+flatpak install -y flathub dev.zed.Zed
+
+========================================================================
+# 4) MANUAL / SEM PACOTE
+========================================================================
+nlohmann-json                  -> sem template binário; header via xbps-src/manual
+onnxruntime-cpu                -> pip install onnxruntime
+opencode                       -> instalar via npm/curl (fora dos repos)
+wshowkeys-git                  -> sem template; use wev/xev ou build manual
+wal-telegram-git               -> script manual de tema pywal para Telegram Desktop
+glaze                          -> sem template encontrado
+uwsm                           -> sem template; iniciar compositor direto ou dbus-run-session
+realtime-privileges            -> regras polkit manuais
+amd-ucode                      -> sem pacote separado; ucode via linux/linux-firmware
+gst-plugin-va                  -> sem pacote vaapi; use libva + gst-plugins-bad1 (ou xbps-src)
+nano-syntax-highlighting       -> sem pacote; copie os nanorc do Arch/GitHub
+
+========================================================================
+# 5) ESPECIFICOS DO ARCH - NAO INSTALAR NO VOID
+========================================================================
+  yay-bin
+  yay-bin-debug
+  reflector
+  pkgfile
+  rebuild-detector
+  pacman-contrib
+  netctl
+  hwdetect
+  ntfsprogs
+  lsb-release
+
+# Observacoes:
+#  - 'Waybar' comeca com maiuscula no Void (xbps e case-sensitive).
+#  - Servicos no Void = symlinks em /var/service apontando para /etc/sv/.
+#  - mkinitcpio, base-system e linux-firmware existem nos repos.
+#  - Para builds: git clone void-packages && ./xbps-src binary-bootstrap && ./xbps-src pkg <nome>

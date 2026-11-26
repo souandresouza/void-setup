@@ -1,0 +1,13 @@
+brave-bin
+lavat-git
+localsend
+mangowm-git
+mpv-full
+python-pywal
+swaylock-effects
+tty-clock
+wal-telegram-git
+waybar-git
+wshowkeys-git
+yay-bin
+yay-bin-debug
