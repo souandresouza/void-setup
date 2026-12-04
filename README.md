@@ -32,7 +32,7 @@ O instalador faz perguntas antes de cada mudança relevante (seat manager, SDDM,
 ## O que o instalador configura
 
 - Instala os pacotes de `void_install_pkgs.txt` (214 nomes XBPS, já convertidos dos meus `lista_pacman.txt` + `lista_aur.txt`).
-- Habilita serviços runit via symlinks: `dbus`, **elogind** (ou `seatd`), `NetworkManager`, `bluetoothd`, `cronied`, `tlp`, `zramen`, `iptables` e opcionalmente `sddm`.
+- Habilita serviços runit via symlinks: `dbus`, **elogind**, `NetworkManager`, `bluetoothd`, `cronied`, `tlp`, `zramen`, `iptables` e opcionalmente `sddm`.
 - Ajusta grupos do usuário (`wheel`, `audio`, `video`, `input`, `network`, `storage`, etc.) e habilita `sudo` para `wheel` se ainda não estiver.
 - Configura o PipeWire com `wireplumber` + interface PulseAudio (`10-wireplumber.conf` e `20-pipewire-pulse.conf`).
 - Opcionalmente habilita os repos `multilib` / `multilib-nonfree` e troca `dracut` por `mkinitcpio`.
@@ -62,7 +62,7 @@ flatpak install -y flathub dev.zed.Zed
 | Arch | Void |
 |---|---|
 | `systemctl enable foo` | `ln -s /etc/sv/foo /var/service/` |
-| systemd-logind | `elogind` **ou** `seatd` (escolha um; `dbus` obrigatório) |
+| systemd-logind | `elogind` (padrão do setup; `dbus` obrigatório) |
 | `pipewire-pulse` | symlink de `20-pipewire-pulse.conf` |
 | `mkinitcpio` padrão | `dracut` padrão (trocável) |
 | pacote `waybar` | pacote `Waybar` (maiúscula), binário `waybar` |

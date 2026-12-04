@@ -1,281 +1,333 @@
-# Conversão Arch/Artix -> Void Linux (x86_64 / glibc)
-# Gerado em 2026-11-26 a partir de ~/lista_aur.txt e ~/lista_pacman.txt
-# Fontes: xq-api.voidlinux.org (repodata oficial), void-packages (templates), Flathub
-# 244 pacotes analisados. Use glibc: Wine, drivers e apps fechados quebram em musl.
+# Conversão Arch/CachyOS -> Void Linux (x86_64 / glibc)
+# Atualizado em 2026-12-04 a partir de ~/lista_pacman.txt, ~/lista_aur.txt
+# e dos pacotes explicitamente instalados no CachyOS atual (pacman -Qqe).
+# Fonte de verificação: xq-api.voidlinux.org (repodata oficial)
 #
-# LEIA ANTES: 32-bit exige habilitar o repo multilib.
-#   mkdir -p /etc/xbps.d && cp /usr/share/xbps.d/*-multilib.conf /etc/xbps.d/
+# Use a ISO glibc (não musl). Wine/drivers/apps fechados dependem de glibc.
+# 32-bit exige repos multilib:
+#   xbps-install -S void-repo-multilib void-repo-multilib-nonfree
 
 ========================================================================
-# 1) XPBS - mesmo nome (168 pacotes)
+# 1) XBPS - mesmo nome (disponível no Void)
 ========================================================================
-xbps-install -S \
-  7zip \
-  accountsservice \
-  acpi \
-  alsa-firmware \
-  alsa-plugins \
-  alsa-utils \
-  awww \
-  base-devel \
-  bash-completion \
-  bc \
-  bind \
-  blueman \
-  bluetui \
-  bluez \
-  bluez-hid2hci \
-  bluez-obex \
-  brightnessctl \
-  btop \
-  btrfs-progs \
-  cabextract \
-  cantarell-fonts \
-  cava \
-  chafa \
-  cliphist \
-  cmake \
-  cmatrix \
-  cpupower \
-  cronie \
-  ddcutil \
-  dmidecode \
-  dnsmasq \
-  duf \
-  efibootmgr \
-  efitools \
-  ethtool \
-  evtest \
-  exfatprogs \
-  f2fs-tools \
-  fastfetch \
-  ffmpegthumbnailer \
-  file-roller \
-  firefox \
-  firefox-i18n-ach \
-  flatpak \
-  fsarchiver \
-  fuzzel \
-  fzf \
-  galculator \
-  gammastep \
-  gimp \
-  git \
-  github-cli \
-  glances \
-  gpart \
-  gparted \
-  gpu-screen-recorder \
-  grim \
-  gst-libav \
-  gvfs \
-  gvfs-afc \
-  gvfs-gphoto2 \
-  gvfs-mtp \
-  gvfs-smb \
-  htop \
-  hunspell-de \
-  hwinfo \
-  imv \
-  intel-media-driver \
-  iw \
-  iwd \
-  jfsutils \
-  jq \
-  just \
-  kitty \
-  libdvdcss \
-  libgepub \
-  libopenraw \
-  libva-intel-driver \
-  linux \
-  linux-firmware \
-  lsscsi \
-  meson \
-  mkinitcpio \
-  mtools \
-  nano \
-  network-manager-applet \
-  noto-fonts-cjk \
-  noto-fonts-emoji \
-  nss-mdns \
-  ntfs-3g \
-  nwg-look \
-  pamixer \
-  papirus-icon-theme \
-  pavucontrol \
-  pigz \
-  pipewire \
-  playerctl \
-  plocate \
-  polkit-kde-agent \
-  power-profiles-daemon \
-  pv \
-  qbittorrent \
-  qt5ct \
-  qt6-multimedia \
-  qt6ct \
-  rclone \
-  rsync \
-  rust \
-  satty \
-  scrcpy \
-  sddm \
-  sg3_utils \
-  shellcheck \
-  shfmt \
-  slurp \
-  smartmontools \
-  snapper \
-  sof-firmware \
-  speech-dispatcher \
-  stb \
-  strace \
-  sudo \
-  swaybg \
-  swayidle \
-  telegram-desktop \
-  tesseract \
-  tlp \
-  tree \
-  ttf-bitstream-vera \
-  ttf-opensans \
-  ttf-ubuntu-font-family \
-  tty-clock \
-  tumbler \
-  udftools \
-  udiskie \
-  ufw \
-  ufw-extras \
-  unrar \
-  unzip \
-  vte3 \
-  wayland-utils \
-  wev \
-  wget \
-  wine \
-  wine-gecko \
-  wine-mono \
-  winetricks \
-  wireplumber \
-  wl-clip-persist \
-  wlr-randr \
-  wlsunset \
-  wpa_supplicant \
-  wtype \
-  xdg-desktop-portal-gtk \
-  xdg-desktop-portal-wlr \
-  xdg-user-dirs \
-  xf86-video-amdgpu \
-  xf86-video-ati \
-  xf86-video-nouveau \
-  xfsprogs \
-  xl2tpd \
-  xsettingsd \
-  yazi \
-  yt-dlp \
-  zathura-pdf-mupdf \
-  zbar \
-  zenity \
-  zoxide
+7zip
+accountsservice
+acpi
+alsa-firmware
+alsa-plugins
+alsa-utils
+awww
+base-devel
+bash-completion
+bc
+bind
+blueman
+bluetui
+bluez
+bluez-hid2hci
+bluez-obex
+brightnessctl
+btop
+btrfs-progs
+cabextract
+cantarell-fonts
+catfish
+cava
+chafa
+cliphist
+cmake
+cmatrix
+cpupower
+cronie
+cryptsetup
+ddcutil
+diffutils
+dmidecode
+dmraid
+dnsmasq
+dosfstools
+duf
+e2fsprogs
+efibootmgr
+efitools
+ethtool
+evtest
+exfatprogs
+f2fs-tools
+fastfetch
+ffmpegthumbnailer
+file-roller
+firefox
+firefox-i18n-ach
+flatpak
+fsarchiver
+fuzzel
+fzf
+galculator
+gammastep
+geany
+geany-plugins
+gimp
+git
+github-cli
+glances
+gpart
+gparted
+gpu-screen-recorder
+grim
+gst-libav
+gvfs
+gvfs-afc
+gvfs-gphoto2
+gvfs-mtp
+gvfs-smb
+hdparm
+htop
+hunspell-de
+hwinfo
+imv
+inetutils
+intel-media-driver
+iw
+iwd
+jfsutils
+jq
+just
+kitty
+less
+libdvdcss
+libgepub
+libgsf
+libheif
+libopenraw
+libva-intel-driver
+linux
+linux-firmware
+logrotate
+lsscsi
+lvm2
+man-db
+man-pages
+mdadm
+meson
+mkinitcpio
+mtools
+nano
+network-manager-applet
+nfs-utils
+nilfs-utils
+noto-fonts-cjk
+noto-fonts-emoji
+nss-mdns
+ntfs-3g
+nwg-look
+openssh
+os-prober
+pamixer
+papirus-icon-theme
+pavucontrol
+perl
+pigz
+pipewire
+playerctl
+plocate
+plymouth
+polkit-kde-agent
+poppler-glib
+power-profiles-daemon
+pv
+qbittorrent
+qt5ct
+qt6-multimedia
+qt6ct
+rclone
+ripgrep
+rsync
+rust
+s-nail
+satty
+scrcpy
+sddm
+sg3_utils
+shellcheck
+shfmt
+slurp
+smartmontools
+snapper
+sof-firmware
+speech-dispatcher
+stb
+strace
+sudo
+swaybg
+swayidle
+sysfsutils
+telegram-desktop
+terminus-font
+tesseract
+texinfo
+tlp
+tree
+ttf-bitstream-vera
+ttf-opensans
+ttf-ubuntu-font-family
+tty-clock
+tumbler
+udftools
+udiskie
+ufw
+ufw-extras
+unrar
+unzip
+upower
+usbutils
+vte3
+wayland-utils
+wev
+wget
+which
+wine
+wine-gecko
+wine-mono
+winetricks
+wireplumber
+wl-clip-persist
+wlr-randr
+wlsunset
+wpa_supplicant
+wtype
+xdg-desktop-portal-gtk
+xdg-desktop-portal-wlr
+xdg-user-dirs
+xdg-utils
+xf86-video-amdgpu
+xf86-video-ati
+xf86-video-nouveau
+xfsprogs
+xl2tpd
+xsettingsd
+yazi
+yt-dlp
+zathura-pdf-mupdf
+zbar
+zenity
+zoxide
 
 ========================================================================
-# 2) XPBS - nome diferente / equivalente (52 pacotes)
+# 2) XBPS - nome diferente / equivalente
 ========================================================================
-modemmanager                   -> ModemManager  # só diferença de caixa
-networkmanager                 -> NetworkManager  # só diferença de caixa
-networkmanager-openvpn         -> NetworkManager-openvpn  # só diferença de caixa
-usb_modeswitch                 -> usb-modeswitch
-base                           -> base-system
 android-udev                   -> android-udev-rules
+awesome-terminal-fonts         -> nerd-fonts-ttf
+base                           -> base-system
+bluez-libs                     -> libbluetooth (ou parte de bluez)
 bluez-utils                    -> bluez
-geoclue                        -> geoclue2
 font-manager                   -> fontmanager
-libreoffice-fresh              -> libreoffice
-mesa-utils                     -> mesa-demos
-noto-fonts                     -> noto-fonts-ttf
-libpulse                       -> libpulseaudio
-pipewire-alsa                  -> alsa-pipewire
-pipewire-jack                  -> libjack-pipewire
-pipewire-pulse                 -> libpulseaudio  # integrado; sem pacote separado
+geoclue                        -> geoclue2
 gst-plugin-pipewire            -> gstreamer1-pipewire
-gst-plugins-base               -> gst-plugins-base1
 gst-plugins-bad                -> gst-plugins-bad1
+gst-plugins-base               -> gst-plugins-base1
 gst-plugins-good               -> gst-plugins-good1
 gst-plugins-ugly               -> gst-plugins-ugly1
+imagemagick                    -> ImageMagick
+lib32-mesa                     -> mesa-32bit + mesa-dri-32bit (multilib)
+lib32-opencl-mesa              -> mesa-opencl-32bit (multilib)
+lib32-vulkan-radeon            -> mesa-vulkan-radeon-32bit (multilib)
+libpulse                       -> libpulseaudio
+libreoffice-fresh              -> libreoffice
+mangowm-git                    -> mangowc (sucessor; pacote Void)
+mesa                           -> mesa-dri
+mesa-utils                     -> mesa-demos
+modemmanager                   -> ModemManager
+mpv-full                       -> mpv
+networkmanager                 -> NetworkManager
+networkmanager-openvpn         -> NetworkManager-openvpn
+noto-fonts                     -> noto-fonts-ttf
+opencl-mesa                    -> mesa-opencl
+otf-font-awesome               -> font-awesome6
+pipewire-alsa                  -> alsa-pipewire
+pipewire-jack                  -> libjack-pipewire
+pipewire-pulse                 -> libpulseaudio + conf 20-pipewire-pulse.conf
+python                         -> python3
+python-defusedxml              -> python3-defusedxml
+python-packaging               -> python3-packaging
 python-pipx                    -> python3-pipx
+python-pywal                   -> pywal
 python-requests                -> python3-requests
+swaylock-effects               -> swaylock (fork sem pacote oficial; adaptar config)
+swaync                         -> mako (alternativa no Void; ajustar binds/scripts)
 tesseract-data-eng             -> tesseract-ocr-eng
 tesseract-data-por             -> tesseract-ocr-por
+thunar                         -> Thunar
+ttf-dejavu                     -> dejavu-fonts-ttf
+ttf-fantasque-sans-mono        -> font-fantasque-sans-ttf
+ttf-jetbrains-mono-nerd        -> nerd-fonts-ttf
+ttf-liberation                 -> liberation-fonts-ttf
+ttf-meslo-nerd                 -> nerd-fonts-ttf
+ttf-nerd-fonts-symbols         -> nerd-fonts-symbols-ttf
+usb_modeswitch                 -> usb-modeswitch
 v4l2loopback-dkms              -> v4l2loopback
 vlc-plugins-all                -> vlc
-xorg-xhost                     -> xhost
 vulkan-intel                   -> mesa-vulkan-intel
 vulkan-nouveau                 -> mesa-vulkan-nouveau
 vulkan-radeon                  -> mesa-vulkan-radeon
-lib32-vulkan-radeon            -> mesa-vulkan-radeon-32bit  # repo multilib
-opencl-mesa                    -> mesa-opencl
-otf-font-awesome               -> font-awesome6
-ttf-fantasque-sans-mono        -> font-fantasque-sans-ttf
-ttf-dejavu                     -> dejavu-fonts-ttf
-ttf-liberation                 -> liberation-fonts-ttf
-ttf-nerd-fonts-symbols         -> nerd-fonts-symbols-ttf
-ttf-jetbrains-mono-nerd        -> nerd-fonts-ttf
-ttf-meslo-nerd                 -> nerd-fonts-ttf
+waybar-git                     -> Waybar (nome com maiúscula; binário continua `waybar`)
+xorg-xhost                     -> xhost
 zram-generator                 -> zramen
-gvfs-nfs                       -> gvfs  # sem subpacote nfs específico
-mpv-full                       -> mpv  # + scripts avulsos
-swaylock-effects               -> swaylock
-python-pywal                   -> pywal
-waybar-git                     -> Waybar  # nome com maiúscula no Void
-mangowm-git                    -> mangowc  # sucessor do mangowm
-lavat-git                      -> glava  # ou xava / cava
-swaync                         -> mako  # ou dunst
-adw-gtk-theme                  -> plata-theme  # ou arc-theme / adwaita-plus
-materia-gtk-theme              -> plata-theme  # ou arc-theme
-awesome-terminal-fonts         -> nerd-fonts-ttf
+adw-gtk-theme                  -> plata-theme (ou arc-theme; escolha visual)
+materia-gtk-theme              -> plata-theme (ou arc-theme; escolha visual)
+lavat-git                      -> glava (alternativa; ou cava)
+gvfs-nfs                       -> gvfs (sem subpacote nfs separado no Void)
 
 ========================================================================
-# 3) FLATPAK (Flatpak ja esta na sua lista de xbps)
+# 3) FLATPAK (já existe flatpak na lista)
 ========================================================================
-# brave-bin
-flatpak install -y flathub com.brave.Browser
-# localsend
-flatpak install -y flathub org.localsend.localsend_app
-# zed
-flatpak install -y flathub dev.zed.Zed
+flatpak install -y flathub com.brave.Browser            # brave-bin
+flatpak install -y flathub org.localsend.localsend_app  # localsend
+flatpak install -y flathub dev.zed.Zed                  # zed
 
 ========================================================================
-# 4) MANUAL / SEM PACOTE
+# 4) MANUAL / BUILD / FORA DO REPO
 ========================================================================
-nlohmann-json                  -> sem template binário; header via xbps-src/manual
-onnxruntime-cpu                -> pip install onnxruntime
-opencode                       -> instalar via npm/curl (fora dos repos)
-wshowkeys-git                  -> sem template; use wev/xev ou build manual
-wal-telegram-git               -> script manual de tema pywal para Telegram Desktop
-glaze                          -> sem template encontrado
-uwsm                           -> sem template; iniciar compositor direto ou dbus-run-session
-realtime-privileges            -> regras polkit manuais
-amd-ucode                      -> sem pacote separado; ucode via linux/linux-firmware
-gst-plugin-va                  -> sem pacote vaapi; use libva + gst-plugins-bad1 (ou xbps-src)
-nano-syntax-highlighting       -> sem pacote; copie os nanorc do Arch/GitHub
+glaze                          -> sem template oficial conhecido; build manual
+lavat-git                      -> se quiser exatamente o lavat: build manual
+mangowm-git                    -> usar mangowc (repo Void) ou build manual do mangowm
+nlohmann-json                  -> header-only; instalar via xbps-src ou copiar header
+onnxruntime-cpu                -> pip/pipx ou build manual
+opencode                       -> instalar via script/npm/binário oficial
+swaylock-effects               -> build manual (xbps-src/void-packages) se quiser efeitos
+uwsm                           -> sem pacote; iniciar compositor direto/dbus-run-session
+wal-telegram-git               -> script manual de tema para Telegram
+wshowkeys-git                  -> sem pacote; alternativa: wev (já na lista)
+wvkbd                          -> disponível no Void? (confirmar; se faltar, build manual)
+xdg-terminal-exec              -> conferir disponibilidade; alternativa: configurar terminal no compositor
 
 ========================================================================
-# 5) ESPECIFICOS DO ARCH - NAO INSTALAR NO VOID
+# 5) ESPECÍFICO DO ARCH/CACHYOS (não usar no Void / substituir)
 ========================================================================
-  yay-bin
-  yay-bin-debug
-  reflector
-  pkgfile
-  rebuild-detector
-  pacman-contrib
-  netctl
-  hwdetect
-  ntfsprogs
-  lsb-release
+amd-ucode                      -> microcode vem pelo linux-firmware; sem pacote separado
+gst-plugin-va                  -> usar libva + mesa-vaapi + gst-plugins-bad1
+hwdetect                       -> ferramenta Arch
+linux-zen                      -> usar kernel linux do Void (ou compilar kernel próprio)
+lsb-release                    -> não necessário no Void
+mkinitcpio                     -> Void usa dracut por padrão (mkinitcpio existe, opcional)
+netctl                         -> usar NetworkManager/iwd
+ntfsprogs                      -> coberto por ntfs-3g
+pacman-contrib                 -> ecossistema pacman
+pkgfile                        -> usar: xbps-query -Rs <termo>
+plymouth                       -> existe no Void, mas config difere (opcional)
+realtime-privileges            -> configurar limites/polkit manualmente
+rebuild-detector               -> ecossistema Arch
+reflector                      -> ecossistema Arch
+systemd-boot-manager           -> Void não usa systemd; configurar bootloader manualmente
+yay-bin                        -> usar xbps-src / Flatpak / binário manual
 
-# Observacoes:
-#  - 'Waybar' comeca com maiuscula no Void (xbps e case-sensitive).
-#  - Servicos no Void = symlinks em /var/service apontando para /etc/sv/.
-#  - mkinitcpio, base-system e linux-firmware existem nos repos.
-#  - Para builds: git clone void-packages && ./xbps-src binary-bootstrap && ./xbps-src pkg <nome>
+========================================================================
+# 6) NOTAS DE CONFIGURAÇÃO (Arch -> Void)
+========================================================================
+- Serviços: systemctl enable foo  ->  ln -s /etc/sv/foo /var/service/
+- Sessão: systemd-logind          ->  elogind (padrão do setup)
+- PipeWire: pipewire-pulse pkg    ->  alsa-pipewire + libjack-pipewire + conf
+- Initramfs: mkinitcpio padrão    ->  dracut padrão (mkinitcpio opcional)
+- Waybar: pacote 'waybar'         ->  pacote 'Waybar' (binário: waybar)
+- Swaylock-effects: config pode   ->  swaylock padrão pode ignorar opções do fork
+- Mangowm: compositor antigo      ->  mangowc é o nome no Void

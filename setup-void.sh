@@ -61,38 +61,19 @@ disable_svc() {
     fi
 }
 
-# ---------------------------------------------------------------- seat
-printf '[void] Gerenciador de seat: elogind (recomendado), seatd ou nenhum? [elogind/seatd/nenhum] '
-read -r SEAT_CHOICE || SEAT_CHOICE="elogind"
-case "$SEAT_CHOICE" in
-    seatd|SEATD|Seatd)
-        SEAT_CHOICE=seatd ;;
-    nenhum|nenhuma|none|NENHUM)
-        SEAT_CHOICE=none ;;
-    *)
-        SEAT_CHOICE=elogind ;;
-esac
-
+# ---------------------------------------------------------------- seat/session
+# Padrão deste setup: elogind.
 enable_svc dbus
-case "$SEAT_CHOICE" in
-    elogind)
-        disable_svc seatd
+printf '[void] Habilitar elogind (recomendado)? [S/n] '
+read -r ELOGIND_CHOICE || ELOGIND_CHOICE="s"
+case "$ELOGIND_CHOICE" in
+    n|N|nao|NAO|Não|no)
+        disable_svc elogind
+        warn "elogind não habilitado; sem seat manager você precisará configurar XDG_RUNTIME_DIR manualmente (/run/user/\$(id -u), modo 700)"
+        ;;
+    *)
         enable_svc elogind
-        log "elogind selecionado (XDG_RUNTIME_DIR e power management automáticos)"
-        ;;
-    seatd)
-        disable_svc elogind
-        enable_svc seatd
-        enable_svc acpid
-        if getent group _seatd >/dev/null 2>&1; then
-            usermod -aG _seatd "$USER_NAME" && log "$USER_NAME adicionado ao grupo _seatd"
-        fi
-        warn "seatd não define XDG_RUNTIME_DIR nem gerencia power; acpid foi habilitado"
-        ;;
-    none)
-        disable_svc elogind
-        disable_svc seatd
-        warn "sem seat manager: configure XDG_RUNTIME_DIR manualmente (/run/user/\$(id -u), modo 700)"
+        log "elogind habilitado (XDG_RUNTIME_DIR e power management automáticos)"
         ;;
 esac
 
